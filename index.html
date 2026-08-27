@@ -1,0 +1,2034 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Electronics & Engineering Calculator</title>
+  <meta name="description" content="Comprehensive suite of real-time electronics & electrical engineering calculators with live visual schematics, formula guides, and metric prefix scaling.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8'
+            },
+            surface: {
+              base: '#0B1120',
+              sidebar: '#0F172A',
+              card: '#131C31',
+              border: '#1E293B',
+              input: '#090D1A',
+              accent: '#1E293B'
+            }
+          },
+          fontFamily: {
+            mono: ['JetBrains Mono', 'Fira Code', 'Menlo', 'monospace'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Technical Grid background */
+    .tech-grid {
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    input[type=number]::-webkit-inner-spin-button, 
+    input[type=number]::-webkit-outer-spin-button { 
+      -webkit-appearance: none; 
+      margin: 0; 
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #0B1120;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="bg-[#0B1120] text-slate-200 font-sans antialiased min-h-screen custom-scrollbar">
+
+  <div class="flex min-h-screen w-full tech-grid">
+    
+    <!-- DESKTOP SIDEBAR NAVIGATION -->
+    <aside class="w-64 bg-[#0F172A] border-r border-slate-800/80 flex flex-col flex-shrink-0 min-h-screen hidden md:flex sticky top-0 h-screen overflow-y-auto custom-scrollbar z-20">
+      
+      <!-- Brand Header -->
+      <div class="p-5 border-b border-slate-800/80 flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-blue-600/15 border border-blue-500/30 flex items-center justify-center text-blue-400 shadow-inner">
+          <i data-lucide="cpu" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-base font-bold text-white tracking-tight flex items-center gap-1.5">
+            VOLT<span class="text-blue-400">CORE</span>
+          </h1>
+          <p class="text-[11px] font-mono text-slate-400">EE SUITE PRO v2.4</p>
+        </div>
+      </div>
+
+      <!-- Navigation Groups -->
+      <div class="flex-1 px-3 py-4 space-y-6">
+        
+        <!-- Group 1: Circuit Solvers -->
+        <div>
+          <span class="px-3 text-[10px] font-mono uppercase tracking-wider text-slate-400 font-semibold block mb-2">
+            Circuit Solvers
+          </span>
+          <nav class="space-y-1">
+            <button data-target="tab-ohms" class="tab-btn sidebar-tab-btn active w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-mono transition text-blue-400 bg-blue-600/10 border-l-2 border-blue-500 font-medium">
+              <i data-lucide="zap" class="w-4 h-4 flex-shrink-0"></i>
+              <span class="truncate">Ohm's Law Solver</span>
+            </button>
+            <button data-target="tab-resistor" class="tab-btn sidebar-tab-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-mono transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 border-l-2 border-transparent">
+              <i data-lucide="palette" class="w-4 h-4 flex-shrink-0"></i>
+              <span class="truncate">Resistor Color Code</span>
+            </button>
+            <button data-target="tab-network" class="tab-btn sidebar-tab-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-mono transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 border-l-2 border-transparent">
+              <i data-lucide="git-branch" class="w-4 h-4 flex-shrink-0"></i>
+              <span class="truncate">Series / Parallel</span>
+            </button>
+            <button data-target="tab-power" class="tab-btn sidebar-tab-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-mono transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 border-l-2 border-transparent">
+              <i data-lucide="gauge" class="w-4 h-4 flex-shrink-0"></i>
+              <span class="truncate">Power & AC Analysis</span>
+            </button>
+            <button data-target="tab-divider" class="tab-btn sidebar-tab-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-mono transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 border-l-2 border-transparent">
+              <i data-lucide="split" class="w-4 h-4 flex-shrink-0"></i>
+              <span class="truncate">Voltage Divider</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Group 2: RF & Wave Theory -->
+        <div>
+          <span class="px-3 text-[10px] font-mono uppercase tracking-wider text-slate-400 font-semibold block mb-2">
+            RF & Frequency
+          </span>
+          <nav class="space-y-1">
+            <button data-target="tab-frequency" class="tab-btn sidebar-tab-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-mono transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 border-l-2 border-transparent">
+              <i data-lucide="radio" class="w-4 h-4 flex-shrink-0"></i>
+              <span class="truncate">Wave & Frequency</span>
+            </button>
+            <button data-target="tab-lc" class="tab-btn sidebar-tab-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-mono transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 border-l-2 border-transparent">
+              <i data-lucide="activity" class="w-4 h-4 flex-shrink-0"></i>
+              <span class="truncate">LC Resonance</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Group 3: Analysis Tools -->
+        <div>
+          <span class="px-3 text-[10px] font-mono uppercase tracking-wider text-slate-400 font-semibold block mb-2">
+            Engineering Tools
+          </span>
+          <nav class="space-y-1">
+            <button data-target="tab-units" class="tab-btn sidebar-tab-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-mono transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 border-l-2 border-transparent">
+              <i data-lucide="scale" class="w-4 h-4 flex-shrink-0"></i>
+              <span class="truncate">Universal Unit Converter</span>
+            </button>
+          </nav>
+        </div>
+
+      </div>
+
+      <!-- Sidebar Status Footer -->
+      <div class="p-4 border-t border-slate-800/80 bg-slate-950/40">
+        <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="text-[11px] font-mono text-slate-300">SI Engine Ready</span>
+          </div>
+          <span class="text-[10px] font-mono text-blue-400 bg-blue-950/80 px-1.5 py-0.5 rounded border border-blue-800/50">6-SigFig</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <div class="flex-1 flex flex-col min-w-0 bg-[#0B1120]">
+      
+      <!-- TOP NAVIGATION BAR -->
+      <header class="sticky top-0 z-30 border-b border-slate-800/90 bg-[#0B1120]/95 backdrop-blur-md">
+        <div class="px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center justify-between h-16">
+            
+            <!-- Mobile Brand + Desktop Breadcrumb -->
+            <div class="flex items-center space-x-3">
+              <div class="md:hidden p-1.5 rounded-lg bg-blue-600/20 text-blue-400 border border-blue-500/30">
+                <i data-lucide="cpu" class="w-5 h-5"></i>
+              </div>
+              <div class="flex items-center space-x-2 text-xs font-mono text-slate-400">
+                <span class="hidden sm:inline">Suite</span>
+                <span class="hidden sm:inline text-slate-600">/</span>
+                <span id="breadcrumb-current" class="text-slate-100 font-semibold text-sm">Ohm's Law Solver</span>
+              </div>
+            </div>
+
+            <!-- Top Actions -->
+            <div class="flex items-center space-x-3">
+              <div class="hidden sm:flex items-center space-x-2 text-[11px] font-mono text-slate-400 bg-slate-900/90 px-2.5 py-1.5 rounded-lg border border-slate-800">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>Real-Time Engine</span>
+              </div>
+              <button id="btn-reset-current" title="Reset Current Calculator" class="flex items-center gap-1.5 text-xs font-mono text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-700/80 px-3 py-1.5 rounded-lg border border-slate-700 transition shadow-sm">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <span>Reset</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- MOBILE QUICK-TAB SWITCHER (VISIBLE ONLY ON MOBILE) -->
+          <div class="md:hidden overflow-x-auto pb-2.5 custom-scrollbar flex space-x-1.5 border-t border-slate-800/60 pt-2">
+            <button data-target="tab-ohms" class="tab-btn mobile-tab-btn active px-3 py-1.5 rounded-md text-xs font-mono whitespace-nowrap bg-blue-600 text-white font-medium">Ohm's Law</button>
+            <button data-target="tab-resistor" class="tab-btn mobile-tab-btn px-3 py-1.5 rounded-md text-xs font-mono whitespace-nowrap text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">Color Code</button>
+            <button data-target="tab-network" class="tab-btn mobile-tab-btn px-3 py-1.5 rounded-md text-xs font-mono whitespace-nowrap text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">Series/Parallel</button>
+            <button data-target="tab-power" class="tab-btn mobile-tab-btn px-3 py-1.5 rounded-md text-xs font-mono whitespace-nowrap text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">Power & AC</button>
+            <button data-target="tab-frequency" class="tab-btn mobile-tab-btn px-3 py-1.5 rounded-md text-xs font-mono whitespace-nowrap text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">Wave & Freq</button>
+            <button data-target="tab-divider" class="tab-btn mobile-tab-btn px-3 py-1.5 rounded-md text-xs font-mono whitespace-nowrap text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">Voltage Divider</button>
+            <button data-target="tab-lc" class="tab-btn mobile-tab-btn px-3 py-1.5 rounded-md text-xs font-mono whitespace-nowrap text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">LC Resonance</button>
+            <button data-target="tab-units" class="tab-btn mobile-tab-btn px-3 py-1.5 rounded-md text-xs font-mono whitespace-nowrap text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">Unit Converter</button>
+          </div>
+
+        </div>
+      </header>
+
+      <!-- MAIN VIEW CONTAINER -->
+      <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- 1. OHM'S LAW CALCULATOR -->
+    <section id="tab-ohms" class="calc-panel space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+        <div>
+          <h2 class="text-xl font-bold text-white flex items-center gap-2 font-mono">
+            <span class="text-cyan-400">01.</span> Ohm's Law & Power Multi-Solver
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Select any 2 known values — the remaining 2 target parameters will automatically calculate in real-time with full metric prefix awareness.</p>
+        </div>
+        <div class="flex items-center gap-2 bg-slate-900/90 p-2 rounded-lg border border-slate-800">
+          <span class="text-xs text-slate-400 font-mono">Select 2 Knowns:</span>
+          <select id="ohms-mode" class="bg-slate-800 text-cyan-300 font-mono text-xs rounded border border-slate-700 px-2 py-1.5 focus:ring-1 focus:ring-cyan-400 focus:outline-none">
+            <option value="VI">V & I (Voltage & Current)</option>
+            <option value="VR">V & R (Voltage & Resistance)</option>
+            <option value="VP">V & P (Voltage & Power)</option>
+            <option value="IR" selected>I & R (Current & Resistance)</option>
+            <option value="IP">I & P (Current & Power)</option>
+            <option value="RP">R & P (Resistance & Power)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Input / Output Grid -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            
+            <!-- Voltage Card -->
+            <div id="card-ohms-v" class="bg-slate-900/70 border border-slate-800 rounded-xl p-4 transition-all">
+              <div class="flex items-center justify-between mb-2">
+                <label class="text-xs font-mono font-medium text-slate-400 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-cyan-400"></span> Voltage (V)
+                </label>
+                <span id="badge-ohms-v" class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-950 text-cyan-400 border border-cyan-800">CALCULATED</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="ohms-v-val" type="number" step="any" placeholder="0.0" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-base font-mono text-white focus:border-cyan-400 focus:outline-none">
+                <select id="ohms-v-unit" class="bg-slate-800 border border-slate-700 text-xs font-mono text-slate-300 rounded-lg px-2.5 py-2 focus:outline-none">
+                  <option value="1e-3">mV</option>
+                  <option value="1" selected>V</option>
+                  <option value="1e3">kV</option>
+                </select>
+              </div>
+              <p id="ohms-v-sub" class="text-[11px] font-mono text-slate-500 mt-2 truncate">SI: 0 V</p>
+            </div>
+
+            <!-- Current Card -->
+            <div id="card-ohms-i" class="bg-slate-900/70 border border-slate-800 rounded-xl p-4 transition-all">
+              <div class="flex items-center justify-between mb-2">
+                <label class="text-xs font-mono font-medium text-slate-400 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-amber-400"></span> Current (I)
+                </label>
+                <span id="badge-ohms-i" class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800">KNOWN INPUT</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="ohms-i-val" type="number" step="any" value="2" placeholder="0.0" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-base font-mono text-white focus:border-cyan-400 focus:outline-none">
+                <select id="ohms-i-unit" class="bg-slate-800 border border-slate-700 text-xs font-mono text-slate-300 rounded-lg px-2.5 py-2 focus:outline-none">
+                  <option value="1e-6">µA</option>
+                  <option value="1e-3">mA</option>
+                  <option value="1" selected>A</option>
+                </select>
+              </div>
+              <p id="ohms-i-sub" class="text-[11px] font-mono text-slate-500 mt-2 truncate">SI: 2 A</p>
+            </div>
+
+            <!-- Resistance Card -->
+            <div id="card-ohms-r" class="bg-slate-900/70 border border-slate-800 rounded-xl p-4 transition-all">
+              <div class="flex items-center justify-between mb-2">
+                <label class="text-xs font-mono font-medium text-slate-400 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Resistance (R)
+                </label>
+                <span id="badge-ohms-r" class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800">KNOWN INPUT</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="ohms-r-val" type="number" step="any" value="10" placeholder="0.0" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-base font-mono text-white focus:border-cyan-400 focus:outline-none">
+                <select id="ohms-r-unit" class="bg-slate-800 border border-slate-700 text-xs font-mono text-slate-300 rounded-lg px-2.5 py-2 focus:outline-none">
+                  <option value="1e-3">mΩ</option>
+                  <option value="1" selected>Ω</option>
+                  <option value="1e3">kΩ</option>
+                  <option value="1e6">MΩ</option>
+                </select>
+              </div>
+              <p id="ohms-r-sub" class="text-[11px] font-mono text-slate-500 mt-2 truncate">SI: 10 Ω</p>
+            </div>
+
+            <!-- Power Card -->
+            <div id="card-ohms-p" class="bg-slate-900/70 border border-slate-800 rounded-xl p-4 transition-all">
+              <div class="flex items-center justify-between mb-2">
+                <label class="text-xs font-mono font-medium text-slate-400 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-rose-400"></span> Power (P)
+                </label>
+                <span id="badge-ohms-p" class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-950 text-cyan-400 border border-cyan-800">CALCULATED</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="ohms-p-val" type="number" step="any" placeholder="0.0" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-base font-mono text-white focus:border-cyan-400 focus:outline-none">
+                <select id="ohms-p-unit" class="bg-slate-800 border border-slate-700 text-xs font-mono text-slate-300 rounded-lg px-2.5 py-2 focus:outline-none">
+                  <option value="1e-6">µW</option>
+                  <option value="1e-3">mW</option>
+                  <option value="1" selected>W</option>
+                  <option value="1e3">kW</option>
+                  <option value="1e6">MW</option>
+                </select>
+              </div>
+              <p id="ohms-p-sub" class="text-[11px] font-mono text-slate-500 mt-2 truncate">SI: 0 W</p>
+            </div>
+
+          </div>
+
+          <!-- Inline Error / Warning Alert -->
+          <div id="ohms-error" class="hidden p-3 rounded-lg bg-rose-950/40 border border-rose-800/80 text-rose-300 text-xs font-mono flex items-center gap-2">
+            <i data-lucide="alert-triangle" class="w-4 h-4 flex-shrink-0"></i>
+            <span id="ohms-error-msg">Invalid inputs</span>
+          </div>
+        </div>
+
+        <!-- Formula & Educational Breakdown Column -->
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                <span class="text-xs font-mono uppercase text-slate-400 tracking-wider">Active Formula Derivation</span>
+                <i data-lucide="book-open" class="w-4 h-4 text-cyan-400"></i>
+              </div>
+              <div id="ohms-formula-box" class="mt-4 space-y-3 font-mono text-sm">
+                <div class="p-3 bg-slate-950 rounded-lg border border-slate-800">
+                  <p class="text-xs text-slate-400">Target 1 Formula:</p>
+                  <p id="ohms-formula-1" class="text-cyan-300 font-bold text-base mt-0.5">V = I × R</p>
+                  <p id="ohms-calc-1" class="text-xs text-slate-400 mt-1">2 A × 10 Ω = 20 V</p>
+                </div>
+                <div class="p-3 bg-slate-950 rounded-lg border border-slate-800">
+                  <p class="text-xs text-slate-400">Target 2 Formula:</p>
+                  <p id="ohms-formula-2" class="text-rose-300 font-bold text-base mt-0.5">P = I² × R</p>
+                  <p id="ohms-calc-2" class="text-xs text-slate-400 mt-1">(2 A)² × 10 Ω = 40 W</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ohm's Law Wheel Quick Reference -->
+            <div class="mt-4 pt-3 border-t border-slate-800/80">
+              <p class="text-[11px] font-mono text-slate-400 mb-2">Fundamental Ohm's Relationships:</p>
+              <div class="grid grid-cols-4 gap-1.5 text-center font-mono text-[11px]">
+                <div class="p-1.5 bg-slate-950 rounded border border-slate-800 text-cyan-400">V = I·R</div>
+                <div class="p-1.5 bg-slate-950 rounded border border-slate-800 text-amber-400">I = V/R</div>
+                <div class="p-1.5 bg-slate-950 rounded border border-slate-800 text-emerald-400">R = V/I</div>
+                <div class="p-1.5 bg-slate-950 rounded border border-slate-800 text-rose-400">P = V·I</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. RESISTOR COLOR CODE CALCULATOR -->
+    <section id="tab-resistor" class="calc-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+        <div>
+          <h2 class="text-xl font-bold text-white flex items-center gap-2 font-mono">
+            <span class="text-cyan-400">02.</span> Resistor Color Code Decoder
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Interactive 4-band and 5-band EIA color code reader with graphical schematic simulation and tolerance limits.</p>
+        </div>
+        <!-- Band mode switcher -->
+        <div class="inline-flex rounded-lg bg-slate-900 p-1 border border-slate-800 self-start sm:self-auto">
+          <button id="btn-4band" class="px-3 py-1 text-xs font-mono rounded-md bg-cyan-600 text-white font-medium transition">4 Bands</button>
+          <button id="btn-5band" class="px-3 py-1 text-xs font-mono rounded-md text-slate-400 hover:text-white transition">5 Bands</button>
+        </div>
+      </div>
+
+      <!-- Resistor Visual Display Card -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-6 relative overflow-hidden flex flex-col items-center justify-center">
+        <!-- Resistor SVG Graphic -->
+        <div class="w-full max-w-xl py-6 flex items-center justify-center">
+          <svg viewBox="0 0 500 120" class="w-full h-auto drop-shadow-2xl select-none">
+            <!-- Left & Right Wire Leads -->
+            <path d="M 0 60 L 90 60" stroke="#94A3B8" stroke-width="8" stroke-linecap="round" />
+            <path d="M 410 60 L 500 60" stroke="#94A3B8" stroke-width="8" stroke-linecap="round" />
+            
+            <!-- Resistor Ceramic Body Base -->
+            <path d="M 90 30 
+                     C 115 30, 120 42, 140 42 
+                     L 360 42 
+                     C 380 42, 385 30, 410 30 
+                     L 410 90 
+                     C 385 90, 380 78, 360 78 
+                     L 140 78 
+                     C 120 78, 115 90, 90 90 
+                     Z" 
+                  fill="#D8C3A5" stroke="#8C7A6B" stroke-width="2" />
+
+            <!-- Body highlights/shadows -->
+            <path d="M 95 34 C 115 34, 120 44, 140 44 L 360 44 C 380 44, 385 34, 405 34" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2" />
+            <path d="M 95 86 C 115 86, 120 76, 140 76 L 360 76 C 380 76, 385 86, 405 86" fill="none" stroke="rgba(0,0,0,0.3)" stroke-width="2" />
+
+            <!-- Band 1 -->
+            <rect id="svg-band-1" x="120" y="32" width="16" height="56" rx="2" fill="#964B00" />
+            <!-- Band 2 -->
+            <rect id="svg-band-2" x="160" y="42" width="16" height="36" rx="2" fill="#78350F" />
+            <!-- Band 3 (Only visible in 5-band) -->
+            <rect id="svg-band-3" x="200" y="42" width="16" height="36" rx="2" fill="#000000" />
+            <!-- Multiplier Band -->
+            <rect id="svg-band-mult" x="270" y="42" width="16" height="36" rx="2" fill="#EF4444" />
+            <!-- Tolerance Band -->
+            <rect id="svg-band-tol" x="365" y="32" width="16" height="56" rx="2" fill="#EAB308" />
+          </svg>
+        </div>
+
+        <!-- Calculated Values Display -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full max-w-3xl mt-4 pt-4 border-t border-slate-800 text-center">
+          <div class="p-3 bg-slate-950/80 rounded-lg border border-slate-800">
+            <span class="text-[11px] font-mono uppercase text-slate-400">Nominal Resistance</span>
+            <div id="res-val-display" class="text-xl sm:text-2xl font-bold font-mono text-cyan-400 mt-1">4.7 kΩ</div>
+          </div>
+          <div class="p-3 bg-slate-950/80 rounded-lg border border-slate-800">
+            <span class="text-[11px] font-mono uppercase text-slate-400">Tolerance</span>
+            <div id="res-tol-display" class="text-xl sm:text-2xl font-bold font-mono text-amber-400 mt-1">± 5%</div>
+          </div>
+          <div class="p-3 bg-slate-950/80 rounded-lg border border-slate-800">
+            <span class="text-[11px] font-mono uppercase text-slate-400">Valid Range [Min - Max]</span>
+            <div id="res-range-display" class="text-xs sm:text-sm font-mono text-emerald-400 font-semibold mt-2 truncate">4.465 kΩ – 4.935 kΩ</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Band Selection Dropdown Controls -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <!-- Band 1 Selector -->
+        <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4">
+          <label class="block text-xs font-mono text-slate-400 mb-2">1st Digit (Band 1)</label>
+          <select id="sel-band-1" class="w-full bg-slate-950 border border-slate-700 text-sm font-mono text-slate-200 rounded-lg p-2.5 focus:border-cyan-400 focus:outline-none"></select>
+        </div>
+
+        <!-- Band 2 Selector -->
+        <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4">
+          <label class="block text-xs font-mono text-slate-400 mb-2">2nd Digit (Band 2)</label>
+          <select id="sel-band-2" class="w-full bg-slate-950 border border-slate-700 text-sm font-mono text-slate-200 rounded-lg p-2.5 focus:border-cyan-400 focus:outline-none"></select>
+        </div>
+
+        <!-- Band 3 Selector (5-Band only) -->
+        <div id="box-band-3" class="bg-slate-900/70 border border-slate-800 rounded-xl p-4 opacity-50 pointer-events-none">
+          <label class="block text-xs font-mono text-slate-400 mb-2">3rd Digit (Band 3)</label>
+          <select id="sel-band-3" class="w-full bg-slate-950 border border-slate-700 text-sm font-mono text-slate-200 rounded-lg p-2.5 focus:border-cyan-400 focus:outline-none"></select>
+        </div>
+
+        <!-- Multiplier Selector -->
+        <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4">
+          <label class="block text-xs font-mono text-slate-400 mb-2">Multiplier (10ⁿ)</label>
+          <select id="sel-band-mult" class="w-full bg-slate-950 border border-slate-700 text-sm font-mono text-slate-200 rounded-lg p-2.5 focus:border-cyan-400 focus:outline-none"></select>
+        </div>
+
+        <!-- Tolerance Selector -->
+        <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4">
+          <label class="block text-xs font-mono text-slate-400 mb-2">Tolerance (±%)</label>
+          <select id="sel-band-tol" class="w-full bg-slate-950 border border-slate-700 text-sm font-mono text-slate-200 rounded-lg p-2.5 focus:border-cyan-400 focus:outline-none"></select>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SERIES & PARALLEL RESISTANCE CALCULATOR -->
+    <section id="tab-network" class="calc-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+        <div>
+          <h2 class="text-xl font-bold text-white flex items-center gap-2 font-mono">
+            <span class="text-cyan-400">03.</span> Series & Parallel Resistor Networks
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Configure an arbitrary network of resistors to solve both series and parallel equivalent resistances concurrently.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-add-resistor" class="px-3.5 py-1.5 bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-mono rounded-lg flex items-center gap-1.5 transition">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i> Add Resistor
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Resistor Dynamic List -->
+        <div class="lg:col-span-7 space-y-3">
+          <div class="flex items-center justify-between text-xs font-mono text-slate-400 px-1">
+            <span>Resistor Element</span>
+            <span>Value & Metric Prefix</span>
+          </div>
+
+          <div id="resistor-input-list" class="space-y-2.5">
+            <!-- Dynamic items rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Equivalent Calculations & Formula Card -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 space-y-5">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+              <span class="text-xs font-mono uppercase text-slate-400">Network Equivalent Results</span>
+              <i data-lucide="calculator" class="w-4 h-4 text-cyan-400"></i>
+            </div>
+
+            <!-- Series Result -->
+            <div class="p-4 bg-slate-950 rounded-lg border border-slate-800">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono text-cyan-400 font-semibold">TOTAL SERIES RESISTANCE (Rₛ)</span>
+                <span class="text-[10px] font-mono px-2 py-0.5 bg-cyan-950 border border-cyan-800 text-cyan-300 rounded">R₁ + R₂ + ...</span>
+              </div>
+              <div id="series-res-val" class="text-2xl font-mono font-bold text-white mt-1">200.00 Ω</div>
+              <p id="series-formula-text" class="text-[11px] font-mono text-slate-400 mt-1 truncate">Rₛ = 100 Ω + 100 Ω</p>
+            </div>
+
+            <!-- Parallel Result -->
+            <div class="p-4 bg-slate-950 rounded-lg border border-slate-800">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono text-amber-400 font-semibold">TOTAL PARALLEL RESISTANCE (Rₚ)</span>
+                <span class="text-[10px] font-mono px-2 py-0.5 bg-amber-950 border border-amber-800 text-amber-300 rounded">1 / Σ(1/Rᵢ)</span>
+              </div>
+              <div id="parallel-res-val" class="text-2xl font-mono font-bold text-white mt-1">50.00 Ω</div>
+              <p id="parallel-formula-text" class="text-[11px] font-mono text-slate-400 mt-1 truncate">1/Rₚ = 1/100 Ω + 1/100 Ω</p>
+            </div>
+
+            <!-- Equivalent Conductance -->
+            <div class="p-3 bg-slate-950/60 rounded-lg border border-slate-800/80 flex items-center justify-between text-xs font-mono">
+              <span class="text-slate-400">Total Parallel Conductance (G = 1/R):</span>
+              <span id="conductance-val" class="text-emerald-400 font-bold">20.00 mS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ELECTRICAL POWER CALCULATOR -->
+    <section id="tab-power" class="calc-panel hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+        <div>
+          <h2 class="text-xl font-bold text-white flex items-center gap-2 font-mono">
+            <span class="text-cyan-400">04.</span> Electrical Power & AC / DC Analysis
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Calculate active real power, apparent power, reactive power, and power factor across DC and AC single-phase circuits.</p>
+        </div>
+        <!-- Circuit mode -->
+        <div class="inline-flex rounded-lg bg-slate-900 p-1 border border-slate-800 self-start md:self-auto">
+          <button id="btn-power-dc" class="px-3 py-1 text-xs font-mono rounded-md bg-cyan-600 text-white font-medium transition">DC Circuit</button>
+          <button id="btn-power-ac" class="px-3 py-1 text-xs font-mono rounded-md text-slate-400 hover:text-white transition">AC Single-Phase</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Input controls -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            
+            <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4">
+              <label class="block text-xs font-mono text-slate-400 mb-2">RMS Voltage (V)</label>
+              <div class="flex items-center gap-2">
+                <input id="pwr-v" type="number" step="any" value="230" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-base font-mono text-white focus:border-cyan-400 focus:outline-none">
+                <select id="pwr-v-unit" class="bg-slate-800 border border-slate-700 text-xs font-mono text-slate-300 rounded-lg px-2 py-2">
+                  <option value="1e-3">mV</option>
+                  <option value="1" selected>V</option>
+                  <option value="1e3">kV</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4">
+              <label class="block text-xs font-mono text-slate-400 mb-2">RMS Current (I)</label>
+              <div class="flex items-center gap-2">
+                <input id="pwr-i" type="number" step="any" value="10" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-base font-mono text-white focus:border-cyan-400 focus:outline-none">
+                <select id="pwr-i-unit" class="bg-slate-800 border border-slate-700 text-xs font-mono text-slate-300 rounded-lg px-2 py-2">
+                  <option value="1e-3">mA</option>
+                  <option value="1" selected>A</option>
+                  <option value="1e3">kA</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- AC Power Factor (Hidden in DC mode) -->
+            <div id="box-pwr-pf" class="bg-slate-900/70 border border-slate-800 rounded-xl p-4 hidden">
+              <div class="flex items-center justify-between mb-2">
+                <label class="text-xs font-mono text-slate-400">Power Factor (cos θ)</label>
+                <span id="pf-angle" class="text-[11px] font-mono text-cyan-400">θ = 25.84°</span>
+              </div>
+              <input id="pwr-pf" type="number" step="0.01" min="0" max="1" value="0.90" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-base font-mono text-white focus:border-cyan-400 focus:outline-none">
+              <input id="pwr-pf-range" type="range" min="0" max="1" step="0.01" value="0.90" class="w-full mt-2 accent-cyan-400">
+            </div>
+
+            <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4">
+              <label class="block text-xs font-mono text-slate-400 mb-2">Equivalent Load Impedance (Z/R)</label>
+              <div class="flex items-center gap-2">
+                <input id="pwr-r" type="text" readonly class="w-full bg-slate-950/60 border border-slate-800 rounded-lg px-3 py-2 text-base font-mono text-slate-300 cursor-not-allowed">
+              </div>
+              <p class="text-[10px] font-mono text-slate-500 mt-1.5">Z = V / I</p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Power Results Column -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 space-y-4">
+            <span class="text-xs font-mono uppercase text-slate-400">Power Dissipation & Triangle</span>
+
+            <div class="p-3.5 bg-slate-950 rounded-lg border border-slate-800">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono text-cyan-400">ACTIVE (REAL) POWER (P)</span>
+                <span class="text-[10px] font-mono text-slate-400">P = V · I · cos(θ)</span>
+              </div>
+              <div id="pwr-active-val" class="text-2xl font-bold font-mono text-white mt-1">2.07 kW</div>
+            </div>
+
+            <div id="pwr-ac-box" class="space-y-3 hidden">
+              <div class="p-3 bg-slate-950 rounded-lg border border-slate-800">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-mono text-amber-400">APPARENT POWER (S)</span>
+                  <span class="text-[10px] font-mono text-slate-400">S = V · I</span>
+                </div>
+                <div id="pwr-apparent-val" class="text-lg font-bold font-mono text-white mt-1">2.30 kVA</div>
+              </div>
+
+              <div class="p-3 bg-slate-950 rounded-lg border border-slate-800">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-mono text-rose-400">REACTIVE POWER (Q)</span>
+                  <span class="text-[10px] font-mono text-slate-400">Q = V · I · sin(θ)</span>
+                </div>
+                <div id="pwr-reactive-val" class="text-lg font-bold font-mono text-white mt-1">1.00 kVAR</div>
+              </div>
+            </div>
+
+            <div class="p-3 bg-slate-950/60 rounded-lg border border-slate-800/80 text-xs font-mono space-y-1 text-slate-400">
+              <div class="flex justify-between"><span>P = I² × R:</span><span id="pwr-form-i2r" class="text-slate-200">2.07 kW</span></div>
+              <div class="flex justify-between"><span>P = V² / R:</span><span id="pwr-form-v2r" class="text-slate-200">2.07 kW</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FREQUENCY & WAVELENGTH CALCULATOR -->
+    <section id="tab-frequency" class="calc-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+        <div>
+          <h2 class="text-xl font-bold text-white flex items-center gap-2 font-mono">
+            <span class="text-cyan-400">05.</span> Frequency & Wavelength Electromagnetic Solver
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Calculate RF wavelengths, period, and frequencies with medium velocity factor scaling (Speed of Light c = 3.0 × 10⁸ m/s).</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 space-y-4">
+          
+          <!-- Frequency Input -->
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <label class="text-xs font-mono font-medium text-cyan-400">Frequency (f)</label>
+              <span class="text-[10px] font-mono text-slate-400">Cycles per second</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="freq-f-val" type="number" step="any" value="2.4" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-base font-mono text-white focus:border-cyan-400 focus:outline-none">
+              <select id="freq-f-unit" class="bg-slate-800 border border-slate-700 text-xs font-mono text-slate-300 rounded-lg px-2.5 py-2">
+                <option value="1">Hz</option>
+                <option value="1e3">kHz</option>
+                <option value="1e6">MHz</option>
+                <option value="1e9" selected>GHz</option>
+                <option value="1e12">THz</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Wavelength Input / Output -->
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <label class="text-xs font-mono font-medium text-amber-400">Wavelength (λ)</label>
+              <span class="text-[10px] font-mono text-slate-400">Spatial period</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="freq-w-val" type="number" step="any" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-base font-mono text-white focus:border-cyan-400 focus:outline-none">
+              <select id="freq-w-unit" class="bg-slate-800 border border-slate-700 text-xs font-mono text-slate-300 rounded-lg px-2.5 py-2">
+                <option value="1e-9">nm</option>
+                <option value="1e-6">µm</option>
+                <option value="1e-3">mm</option>
+                <option value="1e-2">cm</option>
+                <option value="1" selected>m</option>
+                <option value="1e3">km</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Propagation Medium & Velocity Factor -->
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4">
+            <label class="block text-xs font-mono text-slate-400 mb-2">Propagation Medium / Velocity Factor (VF)</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <select id="freq-medium" class="bg-slate-950 border border-slate-700 text-xs font-mono text-slate-200 rounded-lg p-2.5">
+                <option value="1.0" selected>Vacuum / Free Space (1.00 c)</option>
+                <option value="0.95">Air at STP (0.95 c)</option>
+                <option value="0.66">RG-58 / Polyethylene Coax (0.66 c)</option>
+                <option value="0.82">PTFE / Teflon Coax (0.82 c)</option>
+                <option value="0.70">FR-4 PCB Trace (0.70 c)</option>
+                <option value="custom">Custom Velocity Factor</option>
+              </select>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-mono text-slate-400">VF:</span>
+                <input id="freq-vf-val" type="number" min="0.01" max="1.0" step="0.01" value="1.0" class="w-full bg-slate-950 border border-slate-700 text-xs font-mono text-white rounded-lg p-2">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spectrum Classification & Period -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+              <span class="text-xs font-mono uppercase text-slate-400">Spectral Analysis</span>
+              <i data-lucide="radio" class="w-4 h-4 text-cyan-400"></i>
+            </div>
+
+            <div class="p-3 bg-slate-950 rounded-lg border border-slate-800">
+              <span class="text-[11px] font-mono text-slate-400">EM BAND CLASSIFICATION</span>
+              <div id="freq-band-name" class="text-lg font-mono font-bold text-cyan-400 mt-0.5">SHF (Microwave / Wi-Fi)</div>
+              <p id="freq-band-desc" class="text-xs text-slate-400 mt-1">Super High Frequency (3 GHz – 30 GHz / 2.4 GHz ISM)</p>
+            </div>
+
+            <div class="p-3 bg-slate-950 rounded-lg border border-slate-800">
+              <span class="text-[11px] font-mono text-slate-400">WAVE PERIOD (T = 1 / f)</span>
+              <div id="freq-period-val" class="text-lg font-mono font-bold text-emerald-400 mt-0.5">416.67 ps</div>
+            </div>
+
+            <div class="p-3 bg-slate-950 rounded-lg border border-slate-800 font-mono text-xs space-y-1.5">
+              <div class="text-slate-400">Quarter-Wave Antenna Length (λ / 4):</div>
+              <div id="freq-quarter-wave" class="text-amber-400 font-bold text-sm">3.12 cm (1.23 in)</div>
+            </div>
+
+            <div class="p-3 bg-slate-950/60 rounded-lg border border-slate-800/80 text-[11px] font-mono text-slate-400">
+              Formula: λ = (c × VF) / f = (299,792,458 m/s × 1.0) / 2.4 GHz
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. VOLTAGE DIVIDER CALCULATOR -->
+    <section id="tab-divider" class="calc-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+        <div>
+          <h2 class="text-xl font-bold text-white flex items-center gap-2 font-mono">
+            <span class="text-cyan-400">06.</span> Voltage Divider with Optional Load Analysis
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Analyze resistive potential dividers under both unloaded and loaded (RL) operational conditions.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Inputs Column -->
+        <div class="lg:col-span-6 space-y-4">
+          
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4">
+            <label class="block text-xs font-mono text-cyan-400 mb-2">Input Source Voltage (Vin)</label>
+            <div class="flex items-center gap-2">
+              <input id="div-vin" type="number" step="any" value="12" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-base font-mono text-white focus:border-cyan-400 focus:outline-none">
+              <select id="div-vin-unit" class="bg-slate-800 border border-slate-700 text-xs font-mono text-slate-300 rounded-lg px-2.5 py-2">
+                <option value="1e-3">mV</option>
+                <option value="1" selected>V</option>
+                <option value="1e3">kV</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4">
+              <label class="block text-xs font-mono text-slate-400 mb-2">Top Resistor (R₁)</label>
+              <div class="flex items-center gap-2">
+                <input id="div-r1" type="number" step="any" value="10" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-base font-mono text-white focus:border-cyan-400 focus:outline-none">
+                <select id="div-r1-unit" class="bg-slate-800 border border-slate-700 text-xs font-mono text-slate-300 rounded-lg px-2 py-2">
+                  <option value="1">Ω</option>
+                  <option value="1e3" selected>kΩ</option>
+                  <option value="1e6">MΩ</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4">
+              <label class="block text-xs font-mono text-slate-400 mb-2">Bottom Resistor (R₂)</label>
+              <div class="flex items-center gap-2">
+                <input id="div-r2" type="number" step="any" value="10" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-base font-mono text-white focus:border-cyan-400 focus:outline-none">
+                <select id="div-r2-unit" class="bg-slate-800 border border-slate-700 text-xs font-mono text-slate-300 rounded-lg px-2 py-2">
+                  <option value="1">Ω</option>
+                  <option value="1e3" selected>kΩ</option>
+                  <option value="1e6">MΩ</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Load Resistor RL -->
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <label class="text-xs font-mono text-slate-400 flex items-center gap-2">
+                <input id="div-rl-enable" type="checkbox" class="accent-cyan-400 rounded">
+                <span>Enable Load Resistor (RL)</span>
+              </label>
+              <span id="badge-rl" class="text-[10px] font-mono text-slate-500">Unloaded Mode</span>
+            </div>
+            <div id="box-rl" class="flex items-center gap-2 opacity-50 pointer-events-none transition-all">
+              <input id="div-rl" type="number" step="any" value="100" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-base font-mono text-white focus:border-cyan-400 focus:outline-none">
+              <select id="div-rl-unit" class="bg-slate-800 border border-slate-700 text-xs font-mono text-slate-300 rounded-lg px-2 py-2">
+                <option value="1">Ω</option>
+                <option value="1e3" selected>kΩ</option>
+                <option value="1e6">MΩ</option>
+              </select>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Circuit Schematic & Output Telemetry -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+              <span class="text-xs font-mono uppercase text-slate-400">Divider Telemetry</span>
+              <span id="div-ratio-badge" class="text-xs font-mono text-cyan-400 bg-cyan-950 px-2 py-0.5 rounded border border-cyan-800">Ratio: 0.500 (50.0%)</span>
+            </div>
+
+            <!-- Output Voltage Highlight -->
+            <div class="p-4 bg-slate-950 rounded-lg border border-slate-800 flex items-center justify-between">
+              <div>
+                <span class="text-xs font-mono text-emerald-400 font-semibold">OUTPUT VOLTAGE (Vout)</span>
+                <div id="div-vout-val" class="text-3xl font-bold font-mono text-white mt-1">6.00 V</div>
+              </div>
+              <div class="text-right font-mono text-xs text-slate-400">
+                <div>Formula:</div>
+                <div class="text-cyan-300 font-bold mt-0.5">Vout = Vin × R₂ / (R₁ + R₂)</div>
+              </div>
+            </div>
+
+            <!-- Power & Current Breakdown Table -->
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs font-mono text-left border border-slate-800 rounded-lg overflow-hidden">
+                <thead class="bg-slate-950 text-slate-400">
+                  <tr>
+                    <th class="p-2.5">Component</th>
+                    <th class="p-2.5">Resistance</th>
+                    <th class="p-2.5">Current (I)</th>
+                    <th class="p-2.5">Dissipation (P)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800 bg-slate-900/40 text-slate-200">
+                  <tr>
+                    <td class="p-2.5 font-bold text-cyan-400">R₁ (Top)</td>
+                    <td id="div-tab-r1-r" class="p-2.5">10.00 kΩ</td>
+                    <td id="div-tab-r1-i" class="p-2.5">600.0 µA</td>
+                    <td id="div-tab-r1-p" class="p-2.5">3.60 mW</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2.5 font-bold text-amber-400">R₂ (Bottom)</td>
+                    <td id="div-tab-r2-r" class="p-2.5">10.00 kΩ</td>
+                    <td id="div-tab-r2-i" class="p-2.5">600.0 µA</td>
+                    <td id="div-tab-r2-p" class="p-2.5">3.60 mW</td>
+                  </tr>
+                  <tr id="div-tab-rl-row" class="hidden text-emerald-400">
+                    <td class="p-2.5 font-bold">RL (Load)</td>
+                    <td id="div-tab-rl-r" class="p-2.5">100.0 kΩ</td>
+                    <td id="div-tab-rl-i" class="p-2.5">54.5 µA</td>
+                    <td id="div-tab-rl-p" class="p-2.5">0.30 mW</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="p-3 bg-slate-950/60 rounded-lg border border-slate-800/80 text-xs font-mono flex justify-between text-slate-400">
+              <span>Total Circuit Source Current:</span>
+              <span id="div-tot-i" class="text-slate-200 font-bold">600.0 µA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. INDUCTANCE, CAPACITANCE & LC RESONANCE CALCULATOR -->
+    <section id="tab-lc" class="calc-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+        <div>
+          <h2 class="text-xl font-bold text-white flex items-center gap-2 font-mono">
+            <span class="text-cyan-400">07.</span> LC Resonance & Reactance Analyzer
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Compute resonant frequency, capacitive reactance (Xc), and inductive reactance (XL) across reactive networks.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Input controls -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            
+            <!-- Inductance L -->
+            <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4">
+              <label class="block text-xs font-mono text-cyan-400 mb-2">Inductance (L)</label>
+              <div class="flex items-center gap-2">
+                <input id="lc-l-val" type="number" step="any" value="10" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-base font-mono text-white focus:border-cyan-400 focus:outline-none">
+                <select id="lc-l-unit" class="bg-slate-800 border border-slate-700 text-xs font-mono text-slate-300 rounded-lg px-2 py-2">
+                  <option value="1e-9">nH</option>
+                  <option value="1e-6" selected>µH</option>
+                  <option value="1e-3">mH</option>
+                  <option value="1">H</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Capacitance C -->
+            <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4">
+              <label class="block text-xs font-mono text-amber-400 mb-2">Capacitance (C)</label>
+              <div class="flex items-center gap-2">
+                <input id="lc-c-val" type="number" step="any" value="100" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-base font-mono text-white focus:border-cyan-400 focus:outline-none">
+                <select id="lc-c-unit" class="bg-slate-800 border border-slate-700 text-xs font-mono text-slate-300 rounded-lg px-2 py-2">
+                  <option value="1e-12" selected>pF</option>
+                  <option value="1e-9">nF</option>
+                  <option value="1e-6">µF</option>
+                  <option value="1e-3">mF</option>
+                  <option value="1">F</option>
+                </select>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Operating Frequency for Reactance -->
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <label class="text-xs font-mono text-slate-400">Analysis Operating Frequency (f)</label>
+              <button id="btn-sync-f0" class="text-[10px] font-mono text-cyan-400 bg-cyan-950 px-2 py-0.5 rounded border border-cyan-800 hover:bg-cyan-900 transition">
+                Sync to Resonant f₀
+              </button>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="lc-f-val" type="number" step="any" value="5.0329" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-base font-mono text-white focus:border-cyan-400 focus:outline-none">
+              <select id="lc-f-unit" class="bg-slate-800 border border-slate-700 text-xs font-mono text-slate-300 rounded-lg px-2 py-2">
+                <option value="1">Hz</option>
+                <option value="1e3">kHz</option>
+                <option value="1e6" selected>MHz</option>
+                <option value="1e9">GHz</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reactance & Resonance Results -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+              <span class="text-xs font-mono uppercase text-slate-400">LC Tank Parameters</span>
+              <i data-lucide="activity" class="w-4 h-4 text-cyan-400"></i>
+            </div>
+
+            <!-- Resonant Frequency -->
+            <div class="p-4 bg-slate-950 rounded-lg border border-slate-800">
+              <span class="text-xs font-mono text-cyan-400 font-semibold">RESONANT FREQUENCY (f₀)</span>
+              <div id="lc-f0-val" class="text-2xl font-bold font-mono text-white mt-1">5.033 MHz</div>
+              <p class="text-[11px] font-mono text-slate-400 mt-1">f₀ = 1 / (2π · √(L · C))</p>
+            </div>
+
+            <!-- Reactances -->
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3 bg-slate-950 rounded-lg border border-slate-800">
+                <span class="text-[10px] font-mono text-amber-400 block">INDUCTIVE REACTANCE (XL)</span>
+                <div id="lc-xl-val" class="text-base font-bold font-mono text-white mt-1">316.23 Ω</div>
+                <span class="text-[10px] font-mono text-slate-500">XL = 2π f L</span>
+              </div>
+              <div class="p-3 bg-slate-950 rounded-lg border border-slate-800">
+                <span class="text-[10px] font-mono text-rose-400 block">CAPACITIVE REACTANCE (Xc)</span>
+                <div id="lc-xc-val" class="text-base font-bold font-mono text-white mt-1">316.23 Ω</div>
+                <span class="text-[10px] font-mono text-slate-500">Xc = 1 / (2π f C)</span>
+              </div>
+            </div>
+
+            <!-- Net Impedance & Phase Status -->
+            <div class="p-3 bg-slate-950/70 rounded-lg border border-slate-800 text-xs font-mono flex items-center justify-between">
+              <span class="text-slate-400">Net Series Impedance |XL - Xc|:</span>
+              <span id="lc-net-z" class="text-emerald-400 font-bold">0.00 Ω (At Resonance)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ENGINEERING UNIT CONVERTER -->
+    <section id="tab-units" class="calc-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+        <div>
+          <h2 class="text-xl font-bold text-white flex items-center gap-2 font-mono">
+            <span class="text-cyan-400">08.</span> Universal EE Metric & Unit Converter
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Convert seamlessly between metric engineering scales from pico (10⁻¹²) to giga (10⁹) across fundamental domains.</p>
+        </div>
+        <!-- Domain selector -->
+        <select id="unit-domain-sel" class="bg-slate-900 border border-slate-800 text-cyan-300 font-mono text-xs rounded-lg px-3 py-2 focus:ring-1 focus:ring-cyan-400 focus:outline-none">
+          <option value="resistance" selected>Resistance (Ω)</option>
+          <option value="capacitance">Capacitance (F)</option>
+          <option value="inductance">Inductance (H)</option>
+          <option value="power">Power (W & dBm)</option>
+          <option value="voltage">Voltage (V)</option>
+          <option value="current">Current (A)</option>
+        </select>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Value Input -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-5 space-y-4">
+            <span class="text-xs font-mono uppercase text-slate-400">Source Input Parameter</span>
+            
+            <div>
+              <label class="block text-xs font-mono text-slate-300 mb-1.5">Numerical Magnitude</label>
+              <input id="unit-in-val" type="number" step="any" value="4.7" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-lg font-mono text-white focus:border-cyan-400 focus:outline-none">
+            </div>
+
+            <div>
+              <label class="block text-xs font-mono text-slate-300 mb-1.5">Source Metric Prefix</label>
+              <select id="unit-in-scale" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 text-sm font-mono text-cyan-300 focus:outline-none"></select>
+            </div>
+
+            <div class="p-3 bg-slate-950 rounded-lg border border-slate-800 font-mono text-xs space-y-1">
+              <div class="text-slate-400">SI Base Representation:</div>
+              <div id="unit-si-repr" class="text-cyan-400 font-bold text-sm">4700 Ω (4.7 × 10³ Ω)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Equivalent Scales Grid -->
+        <div class="lg:col-span-7 space-y-3">
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 space-y-3">
+            <span class="text-xs font-mono uppercase text-slate-400 block pb-2 border-b border-slate-800">Equivalent Scaled Units</span>
+            <div id="unit-output-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+      </main>
+
+      <!-- FOOTER STATUS TELEMETRY -->
+      <footer class="border-t border-slate-800/80 bg-[#0F172A]/80 py-3.5 mt-auto px-4 sm:px-8">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-slate-400">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span class="text-slate-300">CALC ENGINE ACTIVE</span>
+            <span class="text-slate-600">•</span>
+            <span class="text-slate-400">LATENCY &lt; 1ms</span>
+          </div>
+          <div class="flex items-center gap-2 text-slate-400">
+            <span class="text-blue-400">IEEE Std Precision</span>
+            <span class="text-slate-600">•</span>
+            <span>Client-Side SI Metric Scaling</span>
+          </div>
+        </div>
+      </footer>
+
+    </div><!-- End MAIN CONTENT WRAPPER -->
+  </div><!-- End ROOT FLEX WRAPPER -->
+
+  <!-- VANILLA JAVASCRIPT APPLICATION LOGIC -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // ==========================================
+    // UTILITIES: FORMATTERS & SCIENTIFIC HELPERS
+    // ==========================================
+    function formatEng(val, unit = '') {
+      if (val === null || isNaN(val) || !isFinite(val)) return '—';
+      if (Math.abs(val) === 0) return `0 ${unit}`.trim();
+      
+      const absVal = Math.abs(val);
+      const prefixes = [
+        { exp: 12, sym: 'T' },
+        { exp: 9, sym: 'G' },
+        { exp: 6, sym: 'M' },
+        { exp: 3, sym: 'k' },
+        { exp: 0, sym: '' },
+        { exp: -3, sym: 'm' },
+        { exp: -6, sym: 'µ' },
+        { exp: -9, sym: 'n' },
+        { exp: -12, sym: 'p' },
+        { exp: -15, sym: 'f' }
+      ];
+
+      for (let p of prefixes) {
+        if (absVal >= Math.pow(10, p.exp) * 0.99999 || p.exp === -15) {
+          const scaled = val / Math.pow(10, p.exp);
+          let str = scaled.toFixed(scaled >= 100 ? 1 : scaled >= 10 ? 2 : 3);
+          str = parseFloat(str).toString(); // trim trailing zeros
+          return `${str} ${p.sym}${unit}`.trim();
+        }
+      }
+      return `${val.toExponential(3)} ${unit}`.trim();
+    }
+
+    function toNum(id) {
+      const el = document.getElementById(id);
+      if (!el) return 0;
+      const v = parseFloat(el.value);
+      return isNaN(v) ? 0 : v;
+    }
+
+    function getUnitMultiplier(id) {
+      const el = document.getElementById(id);
+      if (!el) return 1;
+      return parseFloat(el.value) || 1;
+    }
+
+    // ==========================================
+    // TAB NAVIGATION ROUTER (SYNCED SIDEBAR + MOBILE)
+    // ==========================================
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const calcPanels = document.querySelectorAll('.calc-panel');
+    const breadcrumbCurrent = document.getElementById('breadcrumb-current');
+
+    const tabTitles = {
+      'tab-ohms': "Ohm's Law Solver",
+      'tab-resistor': "Resistor Color Code Decoder",
+      'tab-network': "Series & Parallel Network Solver",
+      'tab-power': "Electrical Power & AC Analysis",
+      'tab-frequency': "Wave & Frequency Electromagnetic Solver",
+      'tab-divider': "Voltage Divider Calculator",
+      'tab-lc': "LC Resonance & Reactance Analyzer",
+      'tab-units': "Universal Unit Converter"
+    };
+
+    function switchTab(targetId) {
+      tabButtons.forEach(b => {
+        const isTarget = b.getAttribute('data-target') === targetId;
+        if (b.classList.contains('sidebar-tab-btn')) {
+          if (isTarget) {
+            b.className = 'tab-btn sidebar-tab-btn active w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-mono transition text-blue-400 bg-blue-600/10 border-l-2 border-blue-500 font-medium';
+          } else {
+            b.className = 'tab-btn sidebar-tab-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-mono transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 border-l-2 border-transparent';
+          }
+        } else if (b.classList.contains('mobile-tab-btn')) {
+          if (isTarget) {
+            b.className = 'tab-btn mobile-tab-btn active px-3 py-1.5 rounded-md text-xs font-mono whitespace-nowrap bg-blue-600 text-white font-medium';
+          } else {
+            b.className = 'tab-btn mobile-tab-btn px-3 py-1.5 rounded-md text-xs font-mono whitespace-nowrap text-slate-400 hover:bg-slate-800/60 hover:text-slate-200';
+          }
+        }
+      });
+
+      calcPanels.forEach(panel => {
+        if (panel.id === targetId) {
+          panel.classList.remove('hidden');
+        } else {
+          panel.classList.add('hidden');
+        }
+      });
+
+      if (breadcrumbCurrent && tabTitles[targetId]) {
+        breadcrumbCurrent.innerText = tabTitles[targetId];
+      }
+
+      lucide.createIcons();
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-target');
+        switchTab(targetId);
+      });
+    });
+
+    // Reset button handler
+    document.getElementById('btn-reset-current').addEventListener('click', () => {
+      const activeTab = document.querySelector('.tab-btn.active').getAttribute('data-target');
+      if (activeTab === 'tab-ohms') {
+        document.getElementById('ohms-mode').value = 'IR';
+        document.getElementById('ohms-i-val').value = '2';
+        document.getElementById('ohms-r-val').value = '10';
+        updateOhmsMode();
+      } else if (activeTab === 'tab-resistor') {
+        document.getElementById('sel-band-1').value = '4';
+        document.getElementById('sel-band-2').value = '7';
+        document.getElementById('sel-band-mult').value = '2';
+        document.getElementById('sel-band-tol').value = '5';
+        calcResistor();
+      } else if (activeTab === 'tab-network') {
+        initResistors();
+      } else if (activeTab === 'tab-power') {
+        document.getElementById('pwr-v').value = '230';
+        document.getElementById('pwr-i').value = '10';
+        calcPower();
+      } else if (activeTab === 'tab-frequency') {
+        document.getElementById('freq-f-val').value = '2.4';
+        document.getElementById('freq-f-unit').value = '1e9';
+        calcFrequencyFromF();
+      } else if (activeTab === 'tab-divider') {
+        document.getElementById('div-vin').value = '12';
+        document.getElementById('div-r1').value = '10';
+        document.getElementById('div-r2').value = '10';
+        document.getElementById('div-rl-enable').checked = false;
+        calcDivider();
+      } else if (activeTab === 'tab-lc') {
+        document.getElementById('lc-l-val').value = '10';
+        document.getElementById('lc-c-val').value = '100';
+        calcLC();
+      } else if (activeTab === 'tab-units') {
+        document.getElementById('unit-in-val').value = '4.7';
+        calcUnits();
+      }
+    });
+
+    // ==========================================
+    // 1. OHM'S LAW CALCULATOR MODULE
+    // ==========================================
+    const ohmsModeSel = document.getElementById('ohms-mode');
+    const ohmsInputs = {
+      v: document.getElementById('ohms-v-val'),
+      i: document.getElementById('ohms-i-val'),
+      r: document.getElementById('ohms-r-val'),
+      p: document.getElementById('ohms-p-val')
+    };
+    const ohmsUnits = {
+      v: document.getElementById('ohms-v-unit'),
+      i: document.getElementById('ohms-i-unit'),
+      r: document.getElementById('ohms-r-unit'),
+      p: document.getElementById('ohms-p-unit')
+    };
+    const ohmsBadges = {
+      v: document.getElementById('badge-ohms-v'),
+      i: document.getElementById('badge-ohms-i'),
+      r: document.getElementById('badge-ohms-r'),
+      p: document.getElementById('badge-ohms-p')
+    };
+
+    function updateOhmsMode() {
+      const mode = ohmsModeSel.value; // e.g. "IR", "VI", "VR", "VP", "IP", "RP"
+      const knowns = mode.toLowerCase().split('');
+
+      ['v', 'i', 'r', 'p'].forEach(k => {
+        const isKnown = knowns.includes(k);
+        ohmsInputs[k].readOnly = !isKnown;
+        if (isKnown) {
+          ohmsInputs[k].classList.remove('bg-slate-950/60', 'text-cyan-300', 'cursor-not-allowed');
+          ohmsInputs[k].classList.add('bg-slate-950', 'text-white');
+          ohmsBadges[k].innerText = 'KNOWN INPUT';
+          ohmsBadges[k].className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800';
+        } else {
+          ohmsInputs[k].classList.add('bg-slate-950/60', 'text-cyan-300', 'cursor-not-allowed');
+          ohmsInputs[k].classList.remove('bg-slate-950', 'text-white');
+          ohmsBadges[k].innerText = 'CALCULATED';
+          ohmsBadges[k].className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-950 text-cyan-400 border border-cyan-800';
+        }
+      });
+      calcOhms();
+    }
+
+    function calcOhms() {
+      const mode = ohmsModeSel.value;
+      const errBox = document.getElementById('ohms-error');
+      const errTxt = document.getElementById('ohms-error-msg');
+      errBox.classList.add('hidden');
+
+      let V = 0, I = 0, R = 0, P = 0;
+      let form1 = '', form2 = '', calc1 = '', calc2 = '';
+
+      try {
+        if (mode === 'VI') {
+          V = parseFloat(ohmsInputs.v.value) * parseFloat(ohmsUnits.v.value);
+          I = parseFloat(ohmsInputs.i.value) * parseFloat(ohmsUnits.i.value);
+          if (I === 0) throw new Error('Current cannot be zero for Resistance calculation.');
+          R = V / I;
+          P = V * I;
+          form1 = 'R = V / I'; calc1 = `${formatEng(V,'V')} / ${formatEng(I,'A')} = ${formatEng(R,'Ω')}`;
+          form2 = 'P = V × I'; calc2 = `${formatEng(V,'V')} × ${formatEng(I,'A')} = ${formatEng(P,'W')}`;
+        } else if (mode === 'VR') {
+          V = parseFloat(ohmsInputs.v.value) * parseFloat(ohmsUnits.v.value);
+          R = parseFloat(ohmsInputs.r.value) * parseFloat(ohmsUnits.r.value);
+          if (R <= 0) throw new Error('Resistance must be strictly positive.');
+          I = V / R;
+          P = (V * V) / R;
+          form1 = 'I = V / R'; calc1 = `${formatEng(V,'V')} / ${formatEng(R,'Ω')} = ${formatEng(I,'A')}`;
+          form2 = 'P = V² / R'; calc2 = `(${formatEng(V,'V')})² / ${formatEng(R,'Ω')} = ${formatEng(P,'W')}`;
+        } else if (mode === 'VP') {
+          V = parseFloat(ohmsInputs.v.value) * parseFloat(ohmsUnits.v.value);
+          P = parseFloat(ohmsInputs.p.value) * parseFloat(ohmsUnits.p.value);
+          if (V === 0) throw new Error('Voltage cannot be zero.');
+          I = P / V;
+          R = (V * V) / P;
+          form1 = 'I = P / V'; calc1 = `${formatEng(P,'W')} / ${formatEng(V,'V')} = ${formatEng(I,'A')}`;
+          form2 = 'R = V² / P'; calc2 = `(${formatEng(V,'V')})² / ${formatEng(P,'W')} = ${formatEng(R,'Ω')}`;
+        } else if (mode === 'IR') {
+          I = parseFloat(ohmsInputs.i.value) * parseFloat(ohmsUnits.i.value);
+          R = parseFloat(ohmsInputs.r.value) * parseFloat(ohmsUnits.r.value);
+          if (R < 0) throw new Error('Resistance cannot be negative.');
+          V = I * R;
+          P = I * I * R;
+          form1 = 'V = I × R'; calc1 = `${formatEng(I,'A')} × ${formatEng(R,'Ω')} = ${formatEng(V,'V')}`;
+          form2 = 'P = I² × R'; calc2 = `(${formatEng(I,'A')})² × ${formatEng(R,'Ω')} = ${formatEng(P,'W')}`;
+        } else if (mode === 'IP') {
+          I = parseFloat(ohmsInputs.i.value) * parseFloat(ohmsUnits.i.value);
+          P = parseFloat(ohmsInputs.p.value) * parseFloat(ohmsUnits.p.value);
+          if (I === 0) throw new Error('Current cannot be zero.');
+          V = P / I;
+          R = P / (I * I);
+          form1 = 'V = P / I'; calc1 = `${formatEng(P,'W')} / ${formatEng(I,'A')} = ${formatEng(V,'V')}`;
+          form2 = 'R = P / I²'; calc2 = `${formatEng(P,'W')} / (${formatEng(I,'A')})² = ${formatEng(R,'Ω')}`;
+        } else if (mode === 'RP') {
+          R = parseFloat(ohmsInputs.r.value) * parseFloat(ohmsUnits.r.value);
+          P = parseFloat(ohmsInputs.p.value) * parseFloat(ohmsUnits.p.value);
+          if (R <= 0 || P < 0) throw new Error('Resistance and Power must be positive.');
+          V = Math.sqrt(P * R);
+          I = Math.sqrt(P / R);
+          form1 = 'V = √(P × R)'; calc1 = `√(${formatEng(P,'W')} × ${formatEng(R,'Ω')}) = ${formatEng(V,'V')}`;
+          form2 = 'I = √(P / R)'; calc2 = `√(${formatEng(P,'W')} / ${formatEng(R,'Ω')}) = ${formatEng(I,'A')}`;
+        }
+
+        // Set target values scaled to selected target units
+        if (!mode.includes('V')) {
+          const vScaled = V / parseFloat(ohmsUnits.v.value);
+          ohmsInputs.v.value = isFinite(vScaled) ? parseFloat(vScaled.toPrecision(6)) : '';
+        }
+        if (!mode.includes('I')) {
+          const iScaled = I / parseFloat(ohmsUnits.i.value);
+          ohmsInputs.i.value = isFinite(iScaled) ? parseFloat(iScaled.toPrecision(6)) : '';
+        }
+        if (!mode.includes('R')) {
+          const rScaled = R / parseFloat(ohmsUnits.r.value);
+          ohmsInputs.r.value = isFinite(rScaled) ? parseFloat(rScaled.toPrecision(6)) : '';
+        }
+        if (!mode.includes('P')) {
+          const pScaled = P / parseFloat(ohmsUnits.p.value);
+          ohmsInputs.p.value = isFinite(pScaled) ? parseFloat(pScaled.toPrecision(6)) : '';
+        }
+
+        // Subtitles SI
+        document.getElementById('ohms-v-sub').innerText = `SI: ${formatEng(V, 'V')}`;
+        document.getElementById('ohms-i-sub').innerText = `SI: ${formatEng(I, 'A')}`;
+        document.getElementById('ohms-r-sub').innerText = `SI: ${formatEng(R, 'Ω')}`;
+        document.getElementById('ohms-p-sub').innerText = `SI: ${formatEng(P, 'W')}`;
+
+        // Formulas
+        document.getElementById('ohms-formula-1').innerText = form1;
+        document.getElementById('ohms-calc-1').innerText = calc1;
+        document.getElementById('ohms-formula-2').innerText = form2;
+        document.getElementById('ohms-calc-2').innerText = calc2;
+
+      } catch (err) {
+        errBox.classList.remove('hidden');
+        errTxt.innerText = err.message;
+      }
+    }
+
+    ohmsModeSel.addEventListener('change', updateOhmsMode);
+    Object.values(ohmsInputs).forEach(inp => inp.addEventListener('input', calcOhms));
+    Object.values(ohmsUnits).forEach(sel => sel.addEventListener('change', calcOhms));
+
+    // ==========================================
+    // 2. RESISTOR COLOR CODE MODULE
+    // ==========================================
+    const colorCodes = [
+      { name: 'Black', hex: '#000000', digit: 0, mult: 1, tol: null },
+      { name: 'Brown', hex: '#8B4513', digit: 1, mult: 10, tol: 1 },
+      { name: 'Red', hex: '#EF4444', digit: 2, mult: 100, tol: 2 },
+      { name: 'Orange', hex: '#F97316', digit: 3, mult: 1000, tol: null },
+      { name: 'Yellow', hex: '#EAB308', digit: 4, mult: 10000, tol: null },
+      { name: 'Green', hex: '#22C55E', digit: 5, mult: 100000, tol: 0.5 },
+      { name: 'Blue', hex: '#3B82F6', digit: 6, mult: 1000000, tol: 0.25 },
+      { name: 'Violet', hex: '#A855F7', digit: 7, mult: 10000000, tol: 0.1 },
+      { name: 'Grey', hex: '#6B7280', digit: 8, mult: 100000000, tol: 0.05 },
+      { name: 'White', hex: '#FFFFFF', digit: 9, mult: 1000000000, tol: null },
+      { name: 'Gold', hex: '#D4AF37', digit: null, mult: 0.1, tol: 5 },
+      { name: 'Silver', hex: '#C0C0C0', digit: null, mult: 0.01, tol: 10 }
+    ];
+
+    let is5Band = false;
+
+    function populateResistorDropdowns() {
+      const b1 = document.getElementById('sel-band-1');
+      const b2 = document.getElementById('sel-band-2');
+      const b3 = document.getElementById('sel-band-3');
+      const bm = document.getElementById('sel-band-mult');
+      const bt = document.getElementById('sel-band-tol');
+
+      // Digits (Black to White)
+      colorCodes.filter(c => c.digit !== null).forEach(c => {
+        b1.add(new Option(`${c.digit} - ${c.name}`, c.digit));
+        b2.add(new Option(`${c.digit} - ${c.name}`, c.digit));
+        b3.add(new Option(`${c.digit} - ${c.name}`, c.digit));
+      });
+
+      // Multipliers
+      colorCodes.filter(c => c.mult !== null).forEach((c, idx) => {
+        const multLabel = c.mult >= 1 ? `×10^${Math.round(Math.log10(c.mult))} (${c.name})` : `×${c.mult} (${c.name})`;
+        bm.add(new Option(multLabel, c.mult));
+      });
+
+      // Tolerances
+      colorCodes.filter(c => c.tol !== null).forEach(c => {
+        bt.add(new Option(`±${c.tol}% (${c.name})`, c.tol));
+      });
+
+      // Default to 4.7k 5% (Yellow, Violet, Red, Gold)
+      b1.value = '4'; // Yellow
+      b2.value = '7'; // Violet
+      b3.value = '0'; // Black
+      bm.value = '100'; // Red mult (x100)
+      bt.value = '5'; // Gold tol
+    }
+
+    function calcResistor() {
+      const b1 = parseInt(document.getElementById('sel-band-1').value);
+      const b2 = parseInt(document.getElementById('sel-band-2').value);
+      const b3 = parseInt(document.getElementById('sel-band-3').value);
+      const mult = parseFloat(document.getElementById('sel-band-mult').value);
+      const tol = parseFloat(document.getElementById('sel-band-tol').value);
+
+      const c1 = colorCodes.find(c => c.digit === b1);
+      const c2 = colorCodes.find(c => c.digit === b2);
+      const c3 = colorCodes.find(c => c.digit === b3);
+      const cm = colorCodes.find(c => c.mult === mult);
+      const ct = colorCodes.find(c => c.tol === tol);
+
+      // Update SVG band colors
+      document.getElementById('svg-band-1').setAttribute('fill', c1.hex);
+      document.getElementById('svg-band-2').setAttribute('fill', c2.hex);
+      document.getElementById('svg-band-mult').setAttribute('fill', cm.hex);
+      document.getElementById('svg-band-tol').setAttribute('fill', ct ? ct.hex : '#D4AF37');
+
+      const svgB3 = document.getElementById('svg-band-3');
+      if (is5Band) {
+        svgB3.setAttribute('fill', c3.hex);
+        svgB3.style.display = 'block';
+      } else {
+        svgB3.style.display = 'none';
+      }
+
+      let digits = is5Band ? (b1 * 100 + b2 * 10 + b3) : (b1 * 10 + b2);
+      let nominal = digits * mult;
+      let minVal = nominal * (1 - tol / 100);
+      let maxVal = nominal * (1 + tol / 100);
+
+      document.getElementById('res-val-display').innerText = formatEng(nominal, 'Ω');
+      document.getElementById('res-tol-display').innerText = `± ${tol}%`;
+      document.getElementById('res-range-display').innerText = `${formatEng(minVal, 'Ω')} – ${formatEng(maxVal, 'Ω')}`;
+    }
+
+    document.getElementById('btn-4band').addEventListener('click', () => {
+      is5Band = false;
+      document.getElementById('btn-4band').className = 'px-3 py-1 text-xs font-mono rounded-md bg-cyan-600 text-white font-medium transition';
+      document.getElementById('btn-5band').className = 'px-3 py-1 text-xs font-mono rounded-md text-slate-400 hover:text-white transition';
+      document.getElementById('box-band-3').classList.add('opacity-50', 'pointer-events-none');
+      calcResistor();
+    });
+
+    document.getElementById('btn-5band').addEventListener('click', () => {
+      is5Band = true;
+      document.getElementById('btn-5band').className = 'px-3 py-1 text-xs font-mono rounded-md bg-cyan-600 text-white font-medium transition';
+      document.getElementById('btn-4band').className = 'px-3 py-1 text-xs font-mono rounded-md text-slate-400 hover:text-white transition';
+      document.getElementById('box-band-3').classList.remove('opacity-50', 'pointer-events-none');
+      calcResistor();
+    });
+
+    ['sel-band-1', 'sel-band-2', 'sel-band-3', 'sel-band-mult', 'sel-band-tol'].forEach(id => {
+      document.getElementById(id).addEventListener('change', calcResistor);
+    });
+
+    // ==========================================
+    // 3. SERIES & PARALLEL RESISTANCE MODULE
+    // ==========================================
+    let networkResistors = [
+      { id: 1, val: 100, unit: 1 },
+      { id: 2, val: 100, unit: 1 }
+    ];
+    let nextResistorId = 3;
+
+    function renderResistorList() {
+      const container = document.getElementById('resistor-input-list');
+      container.innerHTML = '';
+
+      networkResistors.forEach((res, index) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-2 bg-slate-900/60 p-2.5 rounded-lg border border-slate-800';
+        row.innerHTML = `
+          <div class="w-7 h-7 rounded-md bg-slate-800 flex items-center justify-center text-xs font-mono font-bold text-cyan-400">
+            R${index + 1}
+          </div>
+          <input type="number" step="any" min="0.0001" value="${res.val}" data-id="${res.id}" class="res-val-input flex-1 bg-slate-950 border border-slate-700 rounded-md px-3 py-1.5 text-sm font-mono text-white focus:border-cyan-400 focus:outline-none">
+          <select data-id="${res.id}" class="res-unit-select bg-slate-800 border border-slate-700 text-xs font-mono text-slate-300 rounded-md px-2 py-1.5 focus:outline-none">
+            <option value="1e-3" ${res.unit === 1e-3 ? 'selected' : ''}>mΩ</option>
+            <option value="1" ${res.unit === 1 ? 'selected' : ''}>Ω</option>
+            <option value="1e3" ${res.unit === 1e3 ? 'selected' : ''}>kΩ</option>
+            <option value="1e6" ${res.unit === 1e6 ? 'selected' : ''}>MΩ</option>
+          </select>
+          ${networkResistors.length > 2 ? `
+            <button data-id="${res.id}" class="res-remove-btn p-1.5 text-slate-500 hover:text-rose-400 hover:bg-slate-800 rounded transition" title="Remove">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          ` : '<div class="w-7"></div>'}
+        `;
+        container.appendChild(row);
+      });
+
+      lucide.createIcons();
+
+      // Attach events
+      document.querySelectorAll('.res-val-input').forEach(inp => {
+        inp.addEventListener('input', (e) => {
+          const id = parseInt(e.target.getAttribute('data-id'));
+          const item = networkResistors.find(r => r.id === id);
+          if (item) item.val = parseFloat(e.target.value) || 0;
+          calcNetwork();
+        });
+      });
+
+      document.querySelectorAll('.res-unit-select').forEach(sel => {
+        sel.addEventListener('change', (e) => {
+          const id = parseInt(e.target.getAttribute('data-id'));
+          const item = networkResistors.find(r => r.id === id);
+          if (item) item.unit = parseFloat(e.target.value) || 1;
+          calcNetwork();
+        });
+      });
+
+      document.querySelectorAll('.res-remove-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = parseInt(btn.closest('button').getAttribute('data-id'));
+          networkResistors = networkResistors.filter(r => r.id !== id);
+          renderResistorList();
+          calcNetwork();
+        });
+      });
+
+      calcNetwork();
+    }
+
+    function calcNetwork() {
+      let rTotalSeries = 0;
+      let invParallelSum = 0;
+      let validCount = 0;
+      let seriesFormulaParts = [];
+      let parallelFormulaParts = [];
+
+      networkResistors.forEach((res, i) => {
+        const ohms = res.val * res.unit;
+        if (ohms > 0) {
+          rTotalSeries += ohms;
+          invParallelSum += (1 / ohms);
+          validCount++;
+          seriesFormulaParts.push(formatEng(ohms, 'Ω'));
+          parallelFormulaParts.push(`1/${formatEng(ohms, 'Ω')}`);
+        }
+      });
+
+      const rTotalParallel = (invParallelSum > 0) ? (1 / invParallelSum) : 0;
+      const conductance = (rTotalParallel > 0) ? (1 / rTotalParallel) : 0;
+
+      document.getElementById('series-res-val').innerText = formatEng(rTotalSeries, 'Ω');
+      document.getElementById('parallel-res-val').innerText = formatEng(rTotalParallel, 'Ω');
+      document.getElementById('conductance-val').innerText = formatEng(conductance, 'S');
+
+      document.getElementById('series-formula-text').innerText = `Rₛ = ${seriesFormulaParts.join(' + ')}`;
+      document.getElementById('parallel-formula-text').innerText = `1/Rₚ = ${parallelFormulaParts.join(' + ')}`;
+    }
+
+    document.getElementById('btn-add-resistor').addEventListener('click', () => {
+      networkResistors.push({ id: nextResistorId++, val: 100, unit: 1 });
+      renderResistorList();
+    });
+
+    function initResistors() {
+      networkResistors = [
+        { id: 1, val: 100, unit: 1 },
+        { id: 2, val: 100, unit: 1 }
+      ];
+      nextResistorId = 3;
+      renderResistorList();
+    }
+
+    // ==========================================
+    // 4. POWER & AC ANALYSIS MODULE
+    // ==========================================
+    let isACPower = false;
+
+    function calcPower() {
+      const V = toNum('pwr-v') * getUnitMultiplier('pwr-v-unit');
+      const I = toNum('pwr-i') * getUnitMultiplier('pwr-i-unit');
+      const pf = isACPower ? parseFloat(document.getElementById('pwr-pf').value) || 1 : 1;
+
+      const Z = (I > 0) ? (V / I) : 0;
+      document.getElementById('pwr-r').value = formatEng(Z, 'Ω');
+
+      // Active Real Power P = V * I * pf
+      const P = V * I * pf;
+      document.getElementById('pwr-active-val').innerText = formatEng(P, 'W');
+
+      // Formulas check
+      const pI2R = (I * I) * Z * pf;
+      const pV2R = (Z > 0) ? ((V * V) / Z) * pf : 0;
+      document.getElementById('pwr-form-i2r').innerText = formatEng(pI2R, 'W');
+      document.getElementById('pwr-form-v2r').innerText = formatEng(pV2R, 'W');
+
+      if (isACPower) {
+        const S = V * I; // Apparent power VA
+        const thetaRad = Math.acos(Math.min(Math.max(pf, 0), 1));
+        const thetaDeg = (thetaRad * 180 / Math.PI).toFixed(2);
+        const Q = V * I * Math.sin(thetaRad); // Reactive power VAR
+
+        document.getElementById('pf-angle').innerText = `θ = ${thetaDeg}°`;
+        document.getElementById('pwr-apparent-val').innerText = formatEng(S, 'VA');
+        document.getElementById('pwr-reactive-val').innerText = formatEng(Q, 'VAR');
+      }
+    }
+
+    document.getElementById('btn-power-dc').addEventListener('click', () => {
+      isACPower = false;
+      document.getElementById('btn-power-dc').className = 'px-3 py-1 text-xs font-mono rounded-md bg-cyan-600 text-white font-medium transition';
+      document.getElementById('btn-power-ac').className = 'px-3 py-1 text-xs font-mono rounded-md text-slate-400 hover:text-white transition';
+      document.getElementById('box-pwr-pf').classList.add('hidden');
+      document.getElementById('pwr-ac-box').classList.add('hidden');
+      calcPower();
+    });
+
+    document.getElementById('btn-power-ac').addEventListener('click', () => {
+      isACPower = true;
+      document.getElementById('btn-power-ac').className = 'px-3 py-1 text-xs font-mono rounded-md bg-cyan-600 text-white font-medium transition';
+      document.getElementById('btn-power-dc').className = 'px-3 py-1 text-xs font-mono rounded-md text-slate-400 hover:text-white transition';
+      document.getElementById('box-pwr-pf').classList.remove('hidden');
+      document.getElementById('pwr-ac-box').classList.remove('hidden');
+      calcPower();
+    });
+
+    document.getElementById('pwr-pf').addEventListener('input', (e) => {
+      document.getElementById('pwr-pf-range').value = e.target.value;
+      calcPower();
+    });
+    document.getElementById('pwr-pf-range').addEventListener('input', (e) => {
+      document.getElementById('pwr-pf').value = e.target.value;
+      calcPower();
+    });
+    ['pwr-v', 'pwr-i', 'pwr-v-unit', 'pwr-i-unit'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcPower);
+      document.getElementById(id).addEventListener('change', calcPower);
+    });
+
+    // ==========================================
+    // 5. FREQUENCY & WAVELENGTH MODULE
+    // ==========================================
+    const SPEED_OF_LIGHT = 299792458; // m/s
+
+    function getVelocity() {
+      const vf = parseFloat(document.getElementById('freq-vf-val').value) || 1.0;
+      return SPEED_OF_LIGHT * Math.max(0.001, Math.min(1.0, vf));
+    }
+
+    function classifyEMBand(fHz) {
+      if (fHz < 30e3) return { name: 'VLF (Very Low Frequency)', desc: 'Submarine navigation, sonar (3 kHz – 30 kHz)' };
+      if (fHz < 300e3) return { name: 'LF (Low Frequency)', desc: 'AM Longwave, RFID, navigation beacons (30 kHz – 300 kHz)' };
+      if (fHz < 3e6) return { name: 'MF (Medium Frequency)', desc: 'Standard AM Radio broadcasting (300 kHz – 3 MHz)' };
+      if (fHz < 30e6) return { name: 'HF (High Frequency / Shortwave)', desc: 'Over-the-horizon amateur radio, aviation (3 MHz – 30 MHz)' };
+      if (fHz < 300e6) return { name: 'VHF (Very High Frequency)', desc: 'FM Radio, Air Traffic, VHF TV (30 MHz – 300 MHz)' };
+      if (fHz < 3e9) return { name: 'UHF (Ultra High Frequency)', desc: 'Wi-Fi 2.4GHz, Bluetooth, GPS, Cellular (300 MHz – 3 GHz)' };
+      if (fHz < 30e9) return { name: 'SHF (Super High Frequency)', desc: 'Wi-Fi 5/6GHz, Satellite, Radar (3 GHz – 30 GHz)' };
+      if (fHz < 300e9) return { name: 'EHF (Extremely High Frequency / mmWave)', desc: '5G mmWave, Automotive radar (30 GHz – 300 GHz)' };
+      if (fHz < 400e12) return { name: 'Infrared (IR)', desc: 'Thermal imaging, fiber optics (300 GHz – 400 THz)' };
+      if (fHz < 789e12) return { name: 'Visible Light Spectrum', desc: 'Optical wavelengths 380 nm – 750 nm (400 THz – 789 THz)' };
+      return { name: 'Ultraviolet / X-Ray / Gamma', desc: 'Ionizing radiation and high energy physics' };
+    }
+
+    function calcFrequencyFromF() {
+      const fHz = toNum('freq-f-val') * getUnitMultiplier('freq-f-unit');
+      if (fHz <= 0) return;
+      const v = getVelocity();
+      const lambdaMeters = v / fHz;
+      
+      const wUnit = getUnitMultiplier('freq-w-unit');
+      document.getElementById('freq-w-val').value = parseFloat((lambdaMeters / wUnit).toPrecision(6));
+
+      updateSpectrumTelemetry(fHz, lambdaMeters);
+    }
+
+    function calcFrequencyFromW() {
+      const wMeters = toNum('freq-w-val') * getUnitMultiplier('freq-w-unit');
+      if (wMeters <= 0) return;
+      const v = getVelocity();
+      const fHz = v / wMeters;
+
+      const fUnit = getUnitMultiplier('freq-f-unit');
+      document.getElementById('freq-f-val').value = parseFloat((fHz / fUnit).toPrecision(6));
+
+      updateSpectrumTelemetry(fHz, wMeters);
+    }
+
+    function updateSpectrumTelemetry(fHz, lambdaMeters) {
+      const band = classifyEMBand(fHz);
+      document.getElementById('freq-band-name').innerText = band.name;
+      document.getElementById('freq-band-desc').innerText = band.desc;
+
+      const periodSec = 1 / fHz;
+      document.getElementById('freq-period-val').innerText = formatEng(periodSec, 's');
+
+      const quarterMeters = lambdaMeters / 4;
+      const quarterInches = quarterMeters * 39.3701;
+      document.getElementById('freq-quarter-wave').innerText = `${formatEng(quarterMeters, 'm')} (${quarterInches >= 10 ? quarterInches.toFixed(1) : quarterInches.toFixed(2)} in)`;
+    }
+
+    document.getElementById('freq-f-val').addEventListener('input', calcFrequencyFromF);
+    document.getElementById('freq-f-unit').addEventListener('change', calcFrequencyFromF);
+    document.getElementById('freq-w-val').addEventListener('input', calcFrequencyFromW);
+    document.getElementById('freq-w-unit').addEventListener('change', calcFrequencyFromW);
+    document.getElementById('freq-medium').addEventListener('change', (e) => {
+      if (e.target.value !== 'custom') {
+        document.getElementById('freq-vf-val').value = e.target.value;
+      }
+      calcFrequencyFromF();
+    });
+    document.getElementById('freq-vf-val').addEventListener('input', calcFrequencyFromF);
+
+    // ==========================================
+    // 6. VOLTAGE DIVIDER MODULE
+    // ==========================================
+    function calcDivider() {
+      const Vin = toNum('div-vin') * getUnitMultiplier('div-vin-unit');
+      const R1 = toNum('div-r1') * getUnitMultiplier('div-r1-unit');
+      const R2 = toNum('div-r2') * getUnitMultiplier('div-r2-unit');
+      const isLoaded = document.getElementById('div-rl-enable').checked;
+      const RL = isLoaded ? toNum('div-rl') * getUnitMultiplier('div-rl-unit') : 0;
+
+      let R2eq = R2;
+      if (isLoaded && RL > 0) {
+        R2eq = (R2 * RL) / (R2 + RL);
+      }
+
+      const Rtot = R1 + R2eq;
+      if (Rtot <= 0) return;
+
+      const Vout = Vin * (R2eq / Rtot);
+      const ratio = Vin > 0 ? (Vout / Vin) : 0;
+
+      document.getElementById('div-vout-val').innerText = formatEng(Vout, 'V');
+      document.getElementById('div-ratio-badge').innerText = `Ratio: ${ratio.toFixed(3)} (${(ratio * 100).toFixed(1)}%)`;
+
+      // Current through R1 is total loop current
+      const I_tot = Vin / Rtot;
+      const P_r1 = (I_tot * I_tot) * R1;
+
+      // Current through R2
+      const I_r2 = Vout / R2;
+      const P_r2 = (Vout * Vout) / R2;
+
+      document.getElementById('div-tab-r1-r').innerText = formatEng(R1, 'Ω');
+      document.getElementById('div-tab-r1-i').innerText = formatEng(I_tot, 'A');
+      document.getElementById('div-tab-r1-p').innerText = formatEng(P_r1, 'W');
+
+      document.getElementById('div-tab-r2-r').innerText = formatEng(R2, 'Ω');
+      document.getElementById('div-tab-r2-i').innerText = formatEng(I_r2, 'A');
+      document.getElementById('div-tab-r2-p').innerText = formatEng(P_r2, 'W');
+
+      document.getElementById('div-tot-i').innerText = formatEng(I_tot, 'A');
+
+      const rlRow = document.getElementById('div-tab-rl-row');
+      if (isLoaded && RL > 0) {
+        rlRow.classList.remove('hidden');
+        const I_rl = Vout / RL;
+        const P_rl = (Vout * Vout) / RL;
+        document.getElementById('div-tab-rl-r').innerText = formatEng(RL, 'Ω');
+        document.getElementById('div-tab-rl-i').innerText = formatEng(I_rl, 'A');
+        document.getElementById('div-tab-rl-p').innerText = formatEng(P_rl, 'W');
+      } else {
+        rlRow.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('div-rl-enable').addEventListener('change', (e) => {
+      const box = document.getElementById('box-rl');
+      const badge = document.getElementById('badge-rl');
+      if (e.target.checked) {
+        box.classList.remove('opacity-50', 'pointer-events-none');
+        badge.innerText = 'Loaded (RL Active)';
+        badge.className = 'text-[10px] font-mono text-cyan-400';
+      } else {
+        box.classList.add('opacity-50', 'pointer-events-none');
+        badge.innerText = 'Unloaded Mode';
+        badge.className = 'text-[10px] font-mono text-slate-500';
+      }
+      calcDivider();
+    });
+
+    ['div-vin', 'div-r1', 'div-r2', 'div-rl', 'div-vin-unit', 'div-r1-unit', 'div-r2-unit', 'div-rl-unit'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcDivider);
+      document.getElementById(id).addEventListener('change', calcDivider);
+    });
+
+    // ==========================================
+    // 7. LC RESONANCE & REACTANCE MODULE
+    // ==========================================
+    function calcLC() {
+      const L = toNum('lc-l-val') * getUnitMultiplier('lc-l-unit');
+      const C = toNum('lc-c-val') * getUnitMultiplier('lc-c-unit');
+      const f = toNum('lc-f-val') * getUnitMultiplier('lc-f-unit');
+
+      if (L > 0 && C > 0) {
+        const f0 = 1 / (2 * Math.PI * Math.sqrt(L * C));
+        document.getElementById('lc-f0-val').innerText = formatEng(f0, 'Hz');
+      }
+
+      if (f > 0) {
+        const XL = 2 * Math.PI * f * L;
+        const Xc = (C > 0) ? 1 / (2 * Math.PI * f * C) : 0;
+        const netZ = Math.abs(XL - Xc);
+
+        document.getElementById('lc-xl-val').innerText = formatEng(XL, 'Ω');
+        document.getElementById('lc-xc-val').innerText = formatEng(Xc, 'Ω');
+
+        let statusText = `${formatEng(netZ, 'Ω')}`;
+        if (Math.abs(XL - Xc) < 1e-4 * XL) {
+          statusText += ' (Resonance Point)';
+        } else if (XL > Xc) {
+          statusText += ' (Net Inductive)';
+        } else {
+          statusText += ' (Net Capacitive)';
+        }
+        document.getElementById('lc-net-z').innerText = statusText;
+      }
+    }
+
+    document.getElementById('btn-sync-f0').addEventListener('click', () => {
+      const L = toNum('lc-l-val') * getUnitMultiplier('lc-l-unit');
+      const C = toNum('lc-c-val') * getUnitMultiplier('lc-c-unit');
+      if (L > 0 && C > 0) {
+        const f0 = 1 / (2 * Math.PI * Math.sqrt(L * C));
+        const fUnit = getUnitMultiplier('lc-f-unit');
+        document.getElementById('lc-f-val').value = parseFloat((f0 / fUnit).toPrecision(6));
+        calcLC();
+      }
+    });
+
+    ['lc-l-val', 'lc-c-val', 'lc-f-val', 'lc-l-unit', 'lc-c-unit', 'lc-f-unit'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcLC);
+      document.getElementById(id).addEventListener('change', calcLC);
+    });
+
+    // ==========================================
+    // 8. ENGINEERING UNIT CONVERTER MODULE
+    // ==========================================
+    const unitConfigs = {
+      resistance: {
+        baseUnit: 'Ω',
+        scales: [
+          { name: 'Micro-ohm (µΩ)', factor: 1e-6 },
+          { name: 'Milli-ohm (mΩ)', factor: 1e-3 },
+          { name: 'Ohm (Ω)', factor: 1 },
+          { name: 'Kilo-ohm (kΩ)', factor: 1e3 },
+          { name: 'Mega-ohm (MΩ)', factor: 1e6 },
+          { name: 'Giga-ohm (GΩ)', factor: 1e9 }
+        ]
+      },
+      capacitance: {
+        baseUnit: 'F',
+        scales: [
+          { name: 'Picofarad (pF)', factor: 1e-12 },
+          { name: 'Nanofarad (nF)', factor: 1e-9 },
+          { name: 'Microfarad (µF)', factor: 1e-6 },
+          { name: 'Millifarad (mF)', factor: 1e-3 },
+          { name: 'Farad (F)', factor: 1 }
+        ]
+      },
+      inductance: {
+        baseUnit: 'H',
+        scales: [
+          { name: 'Nanohenry (nH)', factor: 1e-9 },
+          { name: 'Microhenry (µH)', factor: 1e-6 },
+          { name: 'Millihenry (mH)', factor: 1e-3 },
+          { name: 'Henry (H)', factor: 1 }
+        ]
+      },
+      power: {
+        baseUnit: 'W',
+        scales: [
+          { name: 'Microwatt (µW)', factor: 1e-6 },
+          { name: 'Milliwatt (mW)', factor: 1e-3 },
+          { name: 'Watt (W)', factor: 1 },
+          { name: 'Kilowatt (kW)', factor: 1e3 },
+          { name: 'Megawatt (MW)', factor: 1e6 }
+        ]
+      },
+      voltage: {
+        baseUnit: 'V',
+        scales: [
+          { name: 'Microvolt (µV)', factor: 1e-6 },
+          { name: 'Millivolt (mV)', factor: 1e-3 },
+          { name: 'Volt (V)', factor: 1 },
+          { name: 'Kilovolt (kV)', factor: 1e3 }
+        ]
+      },
+      current: {
+        baseUnit: 'A',
+        scales: [
+          { name: 'Picoampere (pA)', factor: 1e-12 },
+          { name: 'Nanoampere (nA)', factor: 1e-9 },
+          { name: 'Microampere (µA)', factor: 1e-6 },
+          { name: 'Milliampere (mA)', factor: 1e-3 },
+          { name: 'Ampere (A)', factor: 1 },
+          { name: 'Kiloampere (kA)', factor: 1e3 }
+        ]
+      }
+    };
+
+    function updateUnitDomain() {
+      const domain = document.getElementById('unit-domain-sel').value;
+      const conf = unitConfigs[domain];
+      const scaleSel = document.getElementById('unit-in-scale');
+      scaleSel.innerHTML = '';
+
+      conf.scales.forEach(s => {
+        scaleSel.add(new Option(s.name, s.factor));
+      });
+
+      // Pick standard mid unit as default
+      if (domain === 'resistance') scaleSel.value = '1e3';
+      else if (domain === 'capacitance') scaleSel.value = '1e-6';
+      else if (domain === 'inductance') scaleSel.value = '1e-6';
+      else if (domain === 'power') scaleSel.value = '1';
+      else if (domain === 'voltage') scaleSel.value = '1';
+      else if (domain === 'current') scaleSel.value = '1e-3';
+
+      calcUnits();
+    }
+
+    function calcUnits() {
+      const domain = document.getElementById('unit-domain-sel').value;
+      const conf = unitConfigs[domain];
+      const inVal = toNum('unit-in-val');
+      const inFactor = parseFloat(document.getElementById('unit-in-scale').value) || 1;
+
+      const baseSI = inVal * inFactor;
+      document.getElementById('unit-si-repr').innerText = `${baseSI} ${conf.baseUnit} (${baseSI.toExponential(4)} ${conf.baseUnit})`;
+
+      const grid = document.getElementById('unit-output-grid');
+      grid.innerHTML = '';
+
+      conf.scales.forEach(s => {
+        const converted = baseSI / s.factor;
+        const card = document.createElement('div');
+        card.className = 'p-3 bg-slate-950 rounded-lg border border-slate-800 flex items-center justify-between';
+        
+        let formatted = Math.abs(converted) < 1e-6 || Math.abs(converted) > 1e12 
+          ? converted.toExponential(4) 
+          : parseFloat(converted.toFixed(6)).toString();
+
+        card.innerHTML = `
+          <div>
+            <span class="text-[11px] font-mono text-slate-400 block">${s.name}</span>
+            <span class="text-base font-mono font-bold text-cyan-300 mt-0.5">${formatted}</span>
+          </div>
+          <button class="copy-val-btn p-1.5 text-slate-500 hover:text-cyan-400 hover:bg-slate-800 rounded transition" title="Copy value" data-val="${formatted}">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          </button>
+        `;
+        grid.appendChild(card);
+      });
+
+      // If domain is power, append dBm calculation
+      if (domain === 'power') {
+        const mW = baseSI * 1000;
+        let dBmStr = (mW > 0) ? (10 * Math.log10(mW)).toFixed(2) + ' dBm' : '— (non-positive)';
+        const dbmCard = document.createElement('div');
+        dbmCard.className = 'p-3 bg-slate-950 rounded-lg border border-cyan-800/60 flex items-center justify-between sm:col-span-2';
+        dbmCard.innerHTML = `
+          <div>
+            <span class="text-[11px] font-mono text-cyan-400 block">Decibel-Milliwatts (dBm / 50Ω RF scale)</span>
+            <span class="text-lg font-mono font-bold text-white mt-0.5">${dBmStr}</span>
+          </div>
+          <span class="text-[10px] font-mono text-slate-500">10 · log₁₀(P / 1mW)</span>
+        `;
+        grid.appendChild(dbmCard);
+      }
+
+      lucide.createIcons();
+
+      document.querySelectorAll('.copy-val-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const val = btn.getAttribute('data-val');
+          navigator.clipboard.writeText(val);
+          btn.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i>';
+          lucide.createIcons();
+          setTimeout(() => {
+            btn.innerHTML = '<i data-lucide="copy" class="w-3.5 h-3.5"></i>';
+            lucide.createIcons();
+          }, 1500);
+        });
+      });
+    }
+
+    document.getElementById('unit-domain-sel').addEventListener('change', updateUnitDomain);
+    document.getElementById('unit-in-val').addEventListener('input', calcUnits);
+    document.getElementById('unit-in-scale').addEventListener('change', calcUnits);
+
+    // ==========================================
+    // INITIALIZATION RUNNER
+    // ==========================================
+    function initAll() {
+      updateOhmsMode();
+      populateResistorDropdowns();
+      calcResistor();
+      initResistors();
+      calcPower();
+      calcFrequencyFromF();
+      calcDivider();
+      calcLC();
+      updateUnitDomain();
+    }
+
+    window.addEventListener('DOMContentLoaded', initAll);
+  </script>
+</body>
+</html>

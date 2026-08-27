@@ -1,0 +1,6 @@
+{
+  "name": "Electronics & Engineering Calculator",
+  "description": "Interactive electronics and engineering calculator suite featuring Ohm's Law, Resistor Color Code, Series/Parallel Resistance, Power, Frequency & Wavelength, Voltage Divider, LC Resonance & Reactance, and Engineering Unit Conversion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
